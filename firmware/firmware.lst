@@ -1,0 +1,16 @@
+# alamat   kode mesin   assembly
+00000000   00020437     lui  s0, 0x20            # s0 = GPIO base   0x0002_0000
+00000004   000304b7     lui  s1, 0x30            # s1 = TM1638 base 0x0003_0000
+00000008   12345937     li   s2, 0x12345678      # s2 = angka yang ditampilkan (1 nibble = 1 digit)
+0000000c   67890913     
+00000010   000009b7     li   s3, 0               # s3 = status kedip LED merah
+00000014   00098993     
+00000018   0124a023     sw   s2, 0(s1)           # TM1638 DISPLAY <- 12345678
+0000001c   0019c993     xori s3, s3, 1           # balik status kedip (tanda CPU berjalan)
+00000020   00c9e293     ori  t0, s3, 0x0C        # bit2,bit3 = 1 -> LED hijau & biru mati (aktif LOW)
+00000024   00542023     sw   t0, 0(s0)           # GPIO_DATA <- pola LED
+00000028   000492b7     li   t0, 300000           # tunda
+0000002c   3e028293     
+00000030   fff28293     addi t0, t0, -1
+00000034   fe029ee3     bne  t0, zero, delay_loop
+00000038   fe1ff06f     j    main_loop
