@@ -8,7 +8,7 @@
 
 ## Video Demo
 
-[[Link video demo]([https://ISI-LINK-VIDEO-DI-SINI](https://drive.google.com/file/d/1JcSYhjUVx41oQRqAFmFcQvl61WZYk0PP/view?usp=drivesdk))}
+[Link video demo](https://drive.google.com/file/d/1JcSYhjUVx41oQRqAFmFcQvl61WZYk0PP/view?usp=drivesdk)
 
 ## Deskripsi
 
